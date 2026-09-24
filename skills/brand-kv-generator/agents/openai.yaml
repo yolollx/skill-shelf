@@ -1,0 +1,4 @@
+interface:
+  display_name: "品牌 KV 海报生成器"
+  short_description: "通过完整简报或引导问答生成高完成度品牌概念 KV 海报"
+  default_prompt: "使用 $brand-kv-generator 通过需求确认流程为指定品牌制作概念 KV 海报。"
