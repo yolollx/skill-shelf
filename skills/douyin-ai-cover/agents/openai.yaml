@@ -1,0 +1,4 @@
+interface:
+  display_name: "抖音 AI 博主视频封面"
+  short_description: "输入一个选题，按场景合成、工具教程或人物观点风格生成抖音视频封面"
+  default_prompt: "用 $douyin-ai-cover 为「第一次用 GitHub，先看哪里？」生成一张抖音视频封面。"

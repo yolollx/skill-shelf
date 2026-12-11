@@ -11,6 +11,7 @@
 | Skill | 用途 | 依赖 |
 | --- | --- | --- |
 | [brand-kv-generator](skills/brand-kv-generator/SKILL.md) | 将品牌需求整理成创意简报，通过完整简报或引导问答制作品牌概念 KV 海报、社交平台广告主视觉 | 支持 `imagegen` 的 Codex 环境 |
+| [douyin-ai-cover](skills/douyin-ai-cover/SKILL.md) | 从一个选题生成抖音 AI 博主视频封面，可用自己的人像，支持场景合成、工具教程和人物观点三种风格 | 提供内置生图工具的 Codex 环境 |
 
 ## 仓库结构
 
@@ -19,21 +20,24 @@ skill-shelf/
 ├── README.md
 ├── README.zh-CN.md
 └── skills/
-    └── brand-kv-generator/
+    ├── brand-kv-generator/
+    │   ├── SKILL.md
+    │   ├── agents/
+    │   │   └── openai.yaml
+    │   └── references/
+    │       ├── brief-schema.md
+    │       ├── guided-intake.md
+    │       └── kv-prompt-template.md
+    └── douyin-ai-cover/
         ├── SKILL.md
-        ├── agents/
-        │   └── openai.yaml
-        └── references/
-            ├── brief-schema.md
-            ├── guided-intake.md
-            └── kv-prompt-template.md
+        └── agents/openai.yaml
 ```
 
 ## 在 Codex 中使用
 
 1. 克隆或下载本仓库：`git clone https://github.com/yolollx/skill-shelf.git`。
 2. 将需要使用的 Skill 完整目录复制到 Codex 的 Skills 目录，默认是 `~/.codex/skills/`；如果设置了 `CODEX_HOME`，则使用其下的 `skills/` 目录。保留 Skill 内部的相对路径。
-3. 在加载了该 Skill 的会话中，使用 `$brand-kv-generator` 调用，也可以直接描述品牌 KV 需求。
+3. 在加载了该 Skill 的会话中，使用 `$brand-kv-generator` 或 `$douyin-ai-cover` 调用，也可以直接描述要制作的图片。
 
 例如：
 
@@ -43,6 +47,13 @@ skill-shelf/
 ```
 
 `brand-kv-generator` 包含需求采集、创意整理、生图提示词和验收规则，实际生成或编辑图片需要环境提供 `imagegen`。仅下载本仓库不会安装生图工具，也不包含 API Key。
+
+制作抖音封面时可以只给选题，也可以指定场景合成、工具教程或人物观点版式，并附上自己的人像。
+
+```text
+用 $douyin-ai-cover 做一张抖音封面，主题是「用 AI 把会议录音变成待办清单」。
+用 $douyin-ai-cover 按工具教程版式，用我上传的照片做一张「GitHub 入门」封面。
+```
 
 ## brand-kv-generator 工作流程
 
