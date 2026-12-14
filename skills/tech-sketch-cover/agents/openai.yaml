@@ -1,0 +1,4 @@
+interface:
+  display_name: "手绘科技封面"
+  short_description: "从选题或零散素材中提炼重点，自动选用知识图解、手绘批注或创意科技构图生成封面"
+  default_prompt: "用 $tech-sketch-cover 为「AI 把会议录音变成待办清单」做一张手绘科技封面。"

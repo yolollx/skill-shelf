@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | [brand-kv-generator](skills/brand-kv-generator/SKILL.md) | 将品牌需求整理成创意简报，通过完整简报或引导问答制作品牌概念 KV 海报、社交平台广告主视觉 | 支持 `imagegen` 的 Codex 环境 |
 | [douyin-ai-cover](skills/douyin-ai-cover/SKILL.md) | 从一个选题生成抖音 AI 博主视频封面，可用自己的人像，支持场景合成、工具教程和人物观点三种风格 | 提供内置生图工具的 Codex 环境 |
+| [tech-sketch-cover](skills/tech-sketch-cover/SKILL.md) | 用真人和手绘笔记制作科技封面，根据选题或素材选择知识图解、手绘批注或创意科技构图 | 提供生图工具的 Codex 环境 |
 
 ## 仓库结构
 
@@ -28,16 +29,23 @@ skill-shelf/
     │       ├── brief-schema.md
     │       ├── guided-intake.md
     │       └── kv-prompt-template.md
-    └── douyin-ai-cover/
+    ├── douyin-ai-cover/
+    │   ├── SKILL.md
+    │   └── agents/openai.yaml
+    └── tech-sketch-cover/
         ├── SKILL.md
-        └── agents/openai.yaml
+        ├── agents/openai.yaml
+        └── examples/
+            ├── 01-notes.png
+            ├── 02-annotation.png
+            └── 03-transformation.png
 ```
 
 ## 在 Codex 中使用
 
 1. 克隆或下载本仓库：`git clone https://github.com/yolollx/skill-shelf.git`。
 2. 将需要使用的 Skill 完整目录复制到 Codex 的 Skills 目录，默认是 `~/.codex/skills/`；如果设置了 `CODEX_HOME`，则使用其下的 `skills/` 目录。保留 Skill 内部的相对路径。
-3. 在加载了该 Skill 的会话中，使用 `$brand-kv-generator` 或 `$douyin-ai-cover` 调用，也可以直接描述要制作的图片。
+3. 在加载了该 Skill 的会话中，使用 `$brand-kv-generator`、`$douyin-ai-cover` 或 `$tech-sketch-cover` 调用，也可以直接描述要制作的图片。
 
 例如：
 
@@ -55,6 +63,19 @@ skill-shelf/
 用 $douyin-ai-cover 按工具教程版式，用我上传的照片做一张「GitHub 入门」封面。
 ```
 
+制作手绘科技封面时，选题明确就直接生成一张 3:4 封面。只有零散素材时，Skill 会先提炼重点，缺少关键信息才追问。三种构图都可直接指定。
+
+```
+用 $tech-sketch-cover 做一张手绘封面，讲 AI 怎么把草图变成网页。
+用 $tech-sketch-cover 看看这段口播稿适合突出什么，选一个合适的构图出图。
+```
+
+三张构图样图随 Skill 保存在 `examples/`。灰色小人示意人物位置、手势和描边。正式封面可用你提供的照片，或生成具有真人摄影质感的原创主播。
+
+| 知识图解 | 手绘批注 | 创意科技 |
+| --- | --- | --- |
+| ![指向录音处理流程](skills/tech-sketch-cover/examples/01-notes.png) | ![单手托起待办便笺](skills/tech-sketch-cover/examples/02-annotation.png) | ![双手托起声波与清单](skills/tech-sketch-cover/examples/03-transformation.png) |
+
 ## brand-kv-generator 工作流程
 
 需求解析 → 补齐缺项 → 素材检查 → 创意整理 → 展示确认单 → 确认生图 → 图片验收 → 交付。
@@ -69,4 +90,4 @@ skill-shelf/
 
 在 `skills/` 下创建与 Skill 名称一致的目录，提供包含 `name` 和 `description` 的 `SKILL.md`，按需添加 `agents/`、`references/`、`scripts/` 或 `assets/`，然后更新上方目录表。
 
-生成的图片、临时文件、本地凭据和未获授权的品牌素材不随 Skill 一起提交。
+供 Skill 复用的固定样图放在 `examples/` 下。日常出图、临时文件、本地凭据和未获授权的品牌素材不随 Skill 一起提交。
